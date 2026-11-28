@@ -1,7 +1,7 @@
 # Maintainer: dingdang66686
 pkgname=waydroid
 pkgver=1.6.3
-pkgrel=4
+pkgrel=5
 pkgdesc="Rootless podman backend for Waydroid"
 arch=('x86_64')
 url="https://github.com/dingdang66686/waydroid-rootless"
@@ -12,9 +12,9 @@ provides=('waydroid-rootless')
 conflicts=('waydroid-rootless')
 replaces=('waydroid-rootless')
 install="$pkgname.install"
-_commit=8bc9aa6e01bd7c430b7562abddf474b329854cb4
+_commit=c6c4e254ad6b9dc1d59d538c0dda4662b29f1bc8
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dingdang66686/waydroid-rootless/archive/$_commit.tar.gz")
-sha256sums=('5b77ae4ca30559d4215f77af11ab7f520d48e66ed9be6d032ebb552a576bb78f')
+sha256sums=('aabcf52f3d5955eeff46e6be14ca0bde1acef87b1c9d5127d52491abdaf5cbe7')
 
 package() {
   local src="$srcdir/waydroid-rootless-$_commit"
@@ -28,7 +28,12 @@ package() {
 
   install -Dm644 "$src/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$src/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
-  install -Dm644 "$src/ROOTLESS.md" "$pkgdir/usr/share/doc/$pkgname/ROOTLESS.md"
+  if [ -f "$src/ROOTLESS.md" ]; then
+    install -Dm644 "$src/ROOTLESS.md" "$pkgdir/usr/share/doc/$pkgname/ROOTLESS.md"
+  fi
+  if [ -f "$src/docs/known-issues.md" ]; then
+    install -Dm644 "$src/docs/known-issues.md" "$pkgdir/usr/share/doc/$pkgname/known-issues.md"
+  fi
 
   find "$pkgdir/usr/lib/waydroid" -name '__pycache__' -type d -prune -exec rm -rf {} +
 }
