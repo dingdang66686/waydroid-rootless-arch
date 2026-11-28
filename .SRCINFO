@@ -1,7 +1,7 @@
 pkgbase = waydroid
 	pkgdesc = Rootless podman backend for Waydroid
 	pkgver = 1.6.3
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/dingdang66686/waydroid-rootless
 	install = waydroid.install
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = waydroid
 	provides = waydroid-rootless
 	conflicts = waydroid-rootless
 	replaces = waydroid-rootless
-	source = waydroid-1.6.3.tar.gz::https://github.com/dingdang66686/waydroid-rootless/archive/c6c4e254ad6b9dc1d59d538c0dda4662b29f1bc8.tar.gz
-	sha256sums = aabcf52f3d5955eeff46e6be14ca0bde1acef87b1c9d5127d52491abdaf5cbe7
+	source = waydroid-1.6.3-9258a62.tar.gz::https://github.com/dingdang66686/waydroid-rootless/archive/9258a62c68d842810521a6bf244cceab2a1bb311.tar.gz
+	sha256sums = 9e8f575efa99b57d34d39db56a513da8ba7f3a74d5523a113e331fc29be28619
 
 pkgname = waydroid

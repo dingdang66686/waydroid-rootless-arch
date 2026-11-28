@@ -5,7 +5,10 @@ if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 export WAYDROID_BACKEND=podman
-export WAYDROID_WORK="${WAYDROID_WORK:-${XDG_STATE_HOME:-$HOME/.local/state}/waydroid}"
+export WAYDROID_STATE_BASE="${WAYDROID_STATE_BASE:-${XDG_STATE_HOME:-$HOME/.local/state}/waydroid}"
+if [ -z "${WAYDROID_INSTANCE:-}" ]; then
+    export WAYDROID_WORK="${WAYDROID_WORK:-$WAYDROID_STATE_BASE}"
+fi
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
 exec python3 /usr/lib/waydroid/waydroid.py "$@"

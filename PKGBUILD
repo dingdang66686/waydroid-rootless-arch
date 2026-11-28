@@ -1,7 +1,7 @@
 # Maintainer: dingdang66686
 pkgname=waydroid
 pkgver=1.6.3
-pkgrel=5
+pkgrel=6
 pkgdesc="Rootless podman backend for Waydroid"
 arch=('x86_64')
 url="https://github.com/dingdang66686/waydroid-rootless"
@@ -12,9 +12,9 @@ provides=('waydroid-rootless')
 conflicts=('waydroid-rootless')
 replaces=('waydroid-rootless')
 install="$pkgname.install"
-_commit=c6c4e254ad6b9dc1d59d538c0dda4662b29f1bc8
-source=("$pkgname-$pkgver.tar.gz::https://github.com/dingdang66686/waydroid-rootless/archive/$_commit.tar.gz")
-sha256sums=('aabcf52f3d5955eeff46e6be14ca0bde1acef87b1c9d5127d52491abdaf5cbe7')
+_commit=9258a62c68d842810521a6bf244cceab2a1bb311
+source=("$pkgname-$pkgver-${_commit:0:7}.tar.gz::https://github.com/dingdang66686/waydroid-rootless/archive/$_commit.tar.gz")
+sha256sums=('9e8f575efa99b57d34d39db56a513da8ba7f3a74d5523a113e331fc29be28619')
 
 package() {
   local src="$srcdir/waydroid-rootless-$_commit"
@@ -25,6 +25,8 @@ package() {
   install -Dm755 "$startdir/waydroid" "$pkgdir/usr/bin/waydroid"
   install -Dm644 "$startdir/waydroid.service" \
     "$pkgdir/usr/lib/systemd/user/waydroid.service"
+  install -Dm644 "$startdir/waydroid@.service" \
+    "$pkgdir/usr/lib/systemd/user/waydroid@.service"
 
   install -Dm644 "$src/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$src/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"

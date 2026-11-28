@@ -1,0 +1,17 @@
+[Unit]
+Description=Waydroid instance %i (rootless podman)
+Documentation=https://github.com/dingdang66686/waydroid-rootless
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=WAYDROID_BACKEND=podman
+Environment=WAYDROID_INSTANCE=%i
+ExecStart=/usr/bin/waydroid -n %i session start
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
